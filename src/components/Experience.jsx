@@ -1,254 +1,167 @@
-import { motion } from 'framer-motion';
-import { Briefcase, TrendingUp, Award } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
 
-const Experience = () => {
+const Experience = ({ scrollYProgress }) => {
+  const timelineRef = useRef(null);
+
+  // Setup progress mapping for the timeline line.
+  const fallbackScroll = useMotionValue(0.35);
+  const activeScroll = scrollYProgress || fallbackScroll;
+  const timelineProgress = useTransform(activeScroll, [0.25, 0.45], [0, 1]);
+
+  const scaleY = useSpring(timelineProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   const experiences = [
     {
-      role: 'MERN STACK TRAINEE',
-      company: 'LUMINAR TECHNOLAB',
-      period: '07/2023 – 02/2024',
-      duration: '8 months',
-      description: 'Intensive full-stack development training focusing on MERN stack fundamentals, database design, and API development.',
-      type: 'internship',
-      icon: Briefcase,
-      highlights: ['React', 'Node.js', 'MongoDB', 'Express'],
-      achievements: 'Foundation in modern web development'
-    },
-    {
-      role: 'JUNIOR DEVELOPER',
-      company: 'EBHOOM',
-      period: '08/2024 – 01/2025',
-      duration: '6 months',
-      description: 'Contributed to full-stack development projects, implemented features, and collaborated with senior developers on production systems.',
-      type: 'junior',
-      icon: TrendingUp,
-      highlights: ['Full Stack', 'IoT Systems', 'Real-time Data', 'Production Code'],
-      achievements: 'Built scalable solutions for pollution monitoring'
-    },
-    {
-      role: 'SOFTWARE HEAD',
-      company: 'EBHOOM',
+      role: 'Software Head',
+      company: 'Ebhoom',
       period: '02/2025 – Present',
-      duration: 'Ongoing',
-      description: 'Leading software development team, architecting solutions, mentoring junior developers, and driving technical innovation.',
+      description: 'Supervising sprints, architecting microservice infrastructures, and directing automated computer vision pipelines.',
       type: 'current',
-      icon: Award,
-      highlights: ['Team Leadership', 'Architecture', 'Mentoring', 'AI/ML Integration'],
-      achievements: 'Scaling platform and leading cutting-edge projects'
+      highlights: ['Team Leadership', 'Architecture', 'AI/CV Models', 'System Ops'],
+    },
+    {
+      role: 'Junior Developer',
+      company: 'Ebhoom',
+      period: '08/2024 – 01/2025',
+      duration: '6 mos',
+      description: 'Engineered real-time telemetry dashboards for pollution monitoring, sync logs, and device profiles.',
+      type: 'junior',
+      highlights: ['IoT Systems', 'WebSockets', 'Dashboard UI', 'APIs'],
+    },
+    {
+      role: 'MERN Stack Trainee',
+      company: 'Luminar Technolab',
+      period: '07/2023 – 02/2024',
+      duration: '8 mos',
+      description: 'Acquired foundation in React/Node engineering, API controllers, database schemas, and clean state handling.',
+      type: 'internship',
+      highlights: ['React', 'Node.js', 'MongoDB', 'Express'],
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' },
-    },
-  };
-
   return (
-    <section id="experience" className="py-24 bg-white dark:bg-gray-950">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="experience"
+      className="w-[100vw] h-full shrink-0 flex items-center justify-center relative overflow-y-auto py-12 bg-[#111214] font-sans border-r border-zinc-900"
+    >
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex flex-col justify-center">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <h2 className="text-5xl md:text-6xl font-light tracking-tight text-gray-900 dark:text-white mb-4">
-            Professional Journey
+        <div className="mb-10 select-none">
+          <span className="text-[10px] tracking-[0.3em] text-[#3B4B8C] font-mono uppercase block font-semibold">02 / experience</span>
+          <h2 className="text-3xl font-extralight text-[#EDEDEC] tracking-tight mt-2">
+            Professional Experience
           </h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full"></div>
-          <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-            From hands-on training to technical leadership
-          </p>
-        </motion.div>
+        </div>
 
-        {/* Timeline */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
-          className="relative"
+        {/* Timeline wrapper */}
+        <div
+          ref={timelineRef}
+          className="relative max-h-[58vh] overflow-y-auto pr-2 pl-4 [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-zinc-800 [&::-webkit-scrollbar-thumb]:rounded-full"
         >
-          {/* Vertical Line - Desktop Only */}
-          <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-blue-500 via-cyan-500 to-blue-500 rounded-full" style={{ height: '1300px', top: '40px' }}></div>
+          {/* Subtle Vertical Track Line */}
+          <div className="absolute left-[9px] top-1 bottom-1 w-[1px] bg-zinc-800/80 z-0" />
+          
+          {/* Animated active segment */}
+          <motion.div
+            style={{
+              scaleY,
+              originY: 0,
+              willChange: 'transform',
+            }}
+            className="absolute left-[9px] top-1 w-[1.5px] bg-[#3B4B8C] z-0 h-[92%]"
+          />
 
-          {/* Experience Cards */}
-          <div className="space-y-12">
+          {/* Experience list */}
+          <div className="space-y-8 relative z-10 pl-6">
             {experiences.map((exp, index) => {
-              const Icon = exp.icon;
-              const isCurrentRole = exp.type === 'current';
+              const isCurrent = exp.type === 'current';
+              const isJunior = exp.type === 'junior';
+              const isIntern = exp.type === 'internship';
+
+              // Assign custom border/bg styling based on role type
+              let cardStyles = 'border-zinc-800 bg-[#151618]/70 hover:border-zinc-700/80 hover:bg-[#151618]';
+              let roleDotColor = 'bg-zinc-700';
+              let badgeText = null;
+
+              if (isCurrent) {
+                cardStyles = 'border-emerald-500/25 bg-gradient-to-br from-[#12221b]/80 to-[#121315]/80 hover:border-emerald-500/35 shadow-[0_4px_25px_rgba(16,185,129,0.04)]';
+                roleDotColor = 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]';
+                badgeText = <span className="px-1.5 py-0.5 rounded text-[8px] bg-emerald-500/10 text-emerald-400 font-mono uppercase tracking-wider font-semibold border border-emerald-500/20">current</span>;
+              } else if (isJunior) {
+                cardStyles = 'border-blue-500/15 bg-gradient-to-br from-[#111927]/60 to-[#121315]/80 hover:border-blue-500/25';
+                roleDotColor = 'bg-blue-400';
+                badgeText = <span className="px-1.5 py-0.5 rounded text-[8px] bg-blue-500/10 text-blue-450 font-mono uppercase tracking-wider font-semibold border border-blue-500/20">junior</span>;
+              } else if (isIntern) {
+                cardStyles = 'border-amber-500/15 bg-[#151618]/70 hover:border-amber-500/25 hover:bg-[#151618]';
+                roleDotColor = 'bg-amber-400';
+                badgeText = <span className="px-1.5 py-0.5 rounded text-[8px] bg-amber-500/10 text-amber-550 font-mono uppercase tracking-wider font-semibold border border-amber-500/20">trainee</span>;
+              }
 
               return (
-                <motion.div
-                  key={index}
-                  variants={itemVariants}
-                  className={`flex flex-col lg:flex-row gap-8 lg:gap-0 ${
-                    index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  }`}
-                >
-                  {/* Content - Half Width on Desktop */}
-                  <div className="w-full lg:w-1/2 flex items-center">
-                    <motion.div
-                      whileHover={{ y: -4 }}
-                      className={`w-full p-8 rounded-2xl border transition-all duration-300 ${
-                        isCurrentRole
-                          ? 'bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-500/10 dark:to-cyan-500/10 border-blue-200 dark:border-blue-500/30 shadow-lg'
-                          : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg'
-                      }`}
-                    >
-                      {/* Badge */}
-                      <div className="inline-block mb-4">
-                        <span
-                          className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full ${
-                            isCurrentRole
-                              ? 'bg-blue-600 text-white'
-                              : exp.type === 'junior'
-                              ? 'bg-cyan-600 text-white'
-                              : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
-                          }`}
-                        >
-                          {exp.type === 'current' ? 'Current Role' : exp.type === 'junior' ? 'Growth Phase' : 'Foundation'}
+                <div key={index} className="relative flex gap-6">
+                  {/* Timeline node */}
+                  <div className="absolute -left-[30px] top-[7px] w-2.5 h-2.5 rounded-full border border-zinc-800 bg-[#111214] flex items-center justify-center">
+                    <div className={`w-1.5 h-1.5 rounded-full ${roleDotColor}`} />
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="flex-grow">
+                    <div className={`p-5 rounded-xl border transition-all duration-300 ${cardStyles}`}>
+                      {/* Title row */}
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-semibold text-[#EDEDEC]">
+                            {exp.role}
+                          </h3>
+                          {badgeText}
+                        </div>
+                        <span className="text-[10px] text-zinc-500 font-mono">
+                          {exp.period}
                         </span>
                       </div>
 
-                      {/* Title & Company */}
-                      <h3 className="text-2xl font-light text-gray-900 dark:text-white mb-1">
-                        {exp.role}
-                      </h3>
-                      <p className="text-blue-600 dark:text-blue-400 font-medium text-lg mb-4">
+                      {/* Company & Details */}
+                      <p className="text-xs text-[#3B4B8C] font-mono mb-2">
                         {exp.company}
                       </p>
 
-                      {/* Date & Duration */}
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                          📅 {exp.period}
-                        </p>
-                        <span className="hidden sm:block text-gray-300 dark:text-gray-600">•</span>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                          ⏱️ {exp.duration}
-                        </p>
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mb-6">
+                      <p className="text-xs text-zinc-400 leading-relaxed mb-4">
                         {exp.description}
                       </p>
 
                       {/* Highlights */}
-                      <div className="mb-6">
-                        <p className="text-xs uppercase tracking-widest font-bold text-gray-500 dark:text-gray-400 mb-3">
-                          Key Areas
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {exp.highlights.map((highlight, idx) => (
-                            <motion.span
+                      <div className="flex flex-wrap gap-1.5 select-none">
+                        {exp.highlights.map((h, idx) => {
+                          let highlightStyle = 'bg-[#111214] text-zinc-500 border border-zinc-800/40';
+                          if (isCurrent) {
+                            highlightStyle = 'bg-emerald-500/5 text-emerald-450 border border-emerald-500/20';
+                          } else if (isJunior) {
+                            highlightStyle = 'bg-blue-500/5 text-blue-400 border border-blue-500/20';
+                          } else if (isIntern) {
+                            highlightStyle = 'bg-amber-500/5 text-amber-400 border border-amber-500/20';
+                          }
+                          return (
+                            <span
                               key={idx}
-                              whileHover={{ scale: 1.05 }}
-                              className="px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                              className={`px-2 py-0.5 text-[9px] font-mono rounded ${highlightStyle}`}
                             >
-                              {highlight}
-                            </motion.span>
-                          ))}
-                        </div>
+                              {h.toLowerCase()}
+                            </span>
+                          );
+                        })}
                       </div>
-
-                      {/* Achievement */}
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-xs uppercase tracking-widest font-bold text-gray-500 dark:text-gray-400 mb-2">
-                          Achievement
-                        </p>
-                        <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">
-                          ✨ {exp.achievements}
-                        </p>
-                      </div>
-                    </motion.div>
+                    </div>
                   </div>
-
-                  {/* Timeline Marker - Center on Desktop */}
-                  <div className="w-full lg:w-0 flex justify-center lg:justify-center items-center">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-                      className="relative z-10"
-                    >
-                      <div
-                        className={`w-16 h-16 rounded-full flex items-center justify-center border-4 transition-all duration-300 ${
-                          isCurrentRole
-                            ? 'bg-blue-600 border-white dark:border-gray-950 shadow-lg'
-                            : 'bg-white dark:bg-gray-900 border-blue-500'
-                        }`}
-                      >
-                        <Icon
-                          size={24}
-                          className={isCurrentRole ? 'text-white' : 'text-blue-600'}
-                        />
-                      </div>
-
-                      {/* Connecting Line for Current */}
-                      {isCurrentRole && (
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          transition={{ delay: 0.3, duration: 0.5 }}
-                          className="absolute top-1/2 -left-8 w-16 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full origin-left hidden lg:block"
-                        />
-                      )}
-                    </motion.div>
-                  </div>
-
-                  {/* Empty Space - Right Side on Desktop */}
-                  <div className="hidden lg:block w-1/2"></div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
-
-          {/* Future Milestone */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700"
-          >
-            <div className="flex items-center justify-center">
-              <div className="text-center">
-                <div className="inline-block mb-6">
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="text-5xl"
-                  >
-                    🚀
-                  </motion.div>
-                </div>
-                <h3 className="text-2xl font-light text-gray-900 dark:text-white mb-2">
-                  What's Next?
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 max-w-md">
-                  Scaling Ebhoom's platform, mentoring top talent, and innovating with emerging technologies
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

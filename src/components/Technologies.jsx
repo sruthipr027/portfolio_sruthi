@@ -4,17 +4,32 @@ import {
   Server,
   Database,
   Zap,
-  Cloud,
   Boxes,
   Cpu,
 } from 'lucide-react';
+
+const SimpleCard = ({ children, className = '', catIndex }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.5,
+        delay: catIndex * 0.04,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 const Technologies = () => {
   const techCategories = [
     {
       name: 'Frontend',
       icon: Code2,
-      accent: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
       technologies: [
         { name: 'React', level: 'Expert' },
         { name: 'JavaScript', level: 'Expert' },
@@ -26,7 +41,6 @@ const Technologies = () => {
     {
       name: 'Backend',
       icon: Server,
-      accent: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
       technologies: [
         { name: 'Node.js', level: 'Expert' },
         { name: 'Express', level: 'Expert' },
@@ -38,7 +52,6 @@ const Technologies = () => {
     {
       name: 'Databases',
       icon: Database,
-      accent: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
       technologies: [
         { name: 'MongoDB', level: 'Expert' },
         { name: 'SQL', level: 'Advanced' },
@@ -48,7 +61,6 @@ const Technologies = () => {
     {
       name: 'Desktop',
       icon: Cpu,
-      accent: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
       technologies: [
         { name: 'Qt', level: 'Advanced' },
         { name: 'QML', level: 'Advanced' },
@@ -58,7 +70,6 @@ const Technologies = () => {
     {
       name: 'Tools & DevOps',
       icon: Zap,
-      accent: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
       technologies: [
         { name: 'Git', level: 'Expert' },
         { name: 'GitHub', level: 'Expert' },
@@ -70,7 +81,6 @@ const Technologies = () => {
     {
       name: 'AI & ML',
       icon: Boxes,
-      accent: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
       technologies: [
         { name: 'YOLOv8', level: 'Advanced' },
         { name: 'OpenCV', level: 'Advanced' },
@@ -80,148 +90,88 @@ const Technologies = () => {
     },
   ];
 
-  const levelStyles = {
-    Expert:
-      'bg-emerald-500/10 text-emerald-400 border border-emerald-500/10',
-    Advanced:
-      'bg-blue-500/10 text-blue-400 border border-blue-500/10',
-    Intermediate:
-      'bg-white/5 text-gray-400 border border-white/5',
-  };
-
   return (
     <section
       id="technologies"
-      className="relative py-28 bg-[#070B14] overflow-hidden"
+      className="w-[100vw] h-full shrink-0 flex items-center justify-center relative overflow-y-auto py-12 bg-[#111214] font-sans border-r border-zinc-900"
     >
-      {/* subtle background glow */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/5 blur-3xl rounded-full" />
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-500/5 blur-3xl rounded-full" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex flex-col justify-center">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
-        >
-          <span className="text-sm tracking-[0.35em] uppercase text-gray-500">
-            My Expertise
-          </span>
-
-          <h2 className="mt-4 text-5xl md:text-6xl font-semibold text-white tracking-tight">
-            Tech Stack
+        <div className="mb-10 select-none">
+          <span className="text-[10px] tracking-[0.2em] text-zinc-500 font-mono uppercase block">01 / stack</span>
+          <h2 className="text-2xl font-light text-[#EDEDEC] tracking-tight mt-2">
+            Skills & Core Technologies
           </h2>
+        </div>
 
-          <p className="mt-6 max-w-2xl mx-auto text-gray-400 text-lg leading-relaxed">
-            Building scalable digital products with modern frontend,
-            backend, cloud, and AI technologies.
-          </p>
-        </motion.div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+        {/* Cards Grid (Quiet solid cards, no neons, no tilts) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-h-[58vh] overflow-y-auto pr-2">
           {techCategories.map((category, catIndex) => {
             const Icon = category.icon;
 
             return (
-              <motion.div
+              <SimpleCard
                 key={category.name}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: catIndex * 0.08,
-                }}
-                whileHover={{ y: -6 }}
-                className="group relative"
+                catIndex={catIndex}
+                className="group relative h-full"
               >
-                <div className="relative h-full rounded-3xl border border-white/8 bg-white/[0.03] backdrop-blur-xl p-7 overflow-hidden transition-all duration-500 hover:border-white/15 hover:bg-white/[0.05]">
-                  
-                  {/* subtle gradient overlay */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-br from-white/[0.03] to-transparent" />
-
-                  {/* Top */}
-                  <div className="flex items-center gap-4 mb-8 relative z-10">
+                <div 
+                  className="relative h-full rounded-xl border border-zinc-800 bg-[#151618] p-5 overflow-hidden transition-all duration-300 hover:border-zinc-700 hover:bg-[#18191b]"
+                >
+                  {/* Category icon & label (Quiet grey tones, indicator accent) */}
+                  <div className="flex items-center gap-3 mb-6">
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${category.accent}`}
+                      className="w-10 h-10 rounded-lg flex items-center justify-center border border-zinc-800 bg-[#111214] text-zinc-400 transition-colors group-hover:text-[#3B4B8C]"
                     >
-                      <Icon size={24} />
+                      <Icon size={18} />
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-medium text-white">
+                      <h3 className="text-sm font-medium text-[#EDEDEC]">
                         {category.name}
                       </h3>
-
-                      <p className="text-sm text-gray-500 mt-1">
-                        {category.technologies.length} Technologies
+                      <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                        {category.technologies.length} components
                       </p>
                     </div>
                   </div>
 
                   {/* Tech List */}
-                  <div className="space-y-3 relative z-10">
-                    {category.technologies.map((tech, techIndex) => (
-                      <motion.div
-                        key={tech.name}
-                        initial={{ opacity: 0, x: -15 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{
-                          delay:
-                            0.2 + catIndex * 0.05 + techIndex * 0.04,
-                        }}
-                        whileHover={{ x: 4 }}
-                        className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 transition-all duration-300 hover:bg-white/[0.04]"
-                      >
-                        <span className="text-sm font-medium text-gray-200">
-                          {tech.name}
-                        </span>
+                  <div className="space-y-1.5">
+                    {category.technologies.map((tech, techIndex) => {
+                      const level = tech.level.toLowerCase();
+                      let badgeColors = 'border-zinc-800 text-zinc-500';
+                      if (level === 'expert') {
+                        badgeColors = 'border-emerald-500/20 bg-emerald-500/5 text-emerald-400';
+                      } else if (level === 'intermediate') {
+                        badgeColors = 'border-orange-500/20 bg-orange-500/5 text-orange-400';
+                      } else if (level === 'advanced') {
+                        badgeColors = 'border-blue-500/20 bg-blue-500/5 text-blue-400';
+                      }
 
-                        <span
-                          className={`text-[11px] px-2.5 py-1 rounded-full font-medium tracking-wide ${levelStyles[tech.level]}`}
+                      return (
+                        <div
+                          key={tech.name}
+                          className="flex items-center justify-between rounded-lg border border-zinc-800/40 bg-[#111214]/60 px-3 py-1.5 transition-colors duration-300 hover:bg-[#111214]"
                         >
-                          {tech.level}
-                        </span>
-                      </motion.div>
-                    ))}
+                          <span className="text-xs text-zinc-400">
+                            {tech.name}
+                          </span>
+
+                          <span
+                            className={`text-[9px] px-2 py-0.5 rounded border font-mono tracking-wider ${badgeColors}`}
+                          >
+                            {level}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              </motion.div>
+              </SimpleCard>
             );
           })}
         </div>
-
-        {/* Bottom Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-20 pt-10 border-t border-white/5"
-        >
-          {[
-            { label: 'Languages', value: '5+' },
-            { label: 'Frameworks', value: '10+' },
-            { label: 'Cloud & DevOps', value: '6+' },
-            { label: 'AI Tools', value: '4+' },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 text-center"
-            >
-              <div className="text-3xl font-semibold text-white">
-                {stat.value}
-              </div>
-
-              <div className="mt-2 text-sm text-gray-500">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

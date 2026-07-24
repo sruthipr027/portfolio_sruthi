@@ -5,17 +5,26 @@ import Technologies from './components/Technologies';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import { ParallaxWrapper, ZoomContainer, HorizontalScroll } from './components/parallax';
 
 function App() {
   return (
-    <Layout>
-      <Hero />
-      <About />
-      <Technologies />
-      <Experience />
-      <Projects />
-      <Contact />
-    </Layout>
+    <ParallaxWrapper>
+      <Layout>
+        <ZoomContainer>
+          <Hero />
+        </ZoomContainer>
+        
+        <About />
+        
+        <HorizontalScroll>
+          <Technologies />
+          <Experience />
+          <Projects />
+          <Contact />
+        </HorizontalScroll>
+      </Layout>
+    </ParallaxWrapper>
   );
 }
 
