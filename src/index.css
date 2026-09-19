@@ -1,40 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
   body {
-    background-color: #111214;
-    color: #EDEDEC;
-    @apply font-sans overflow-x-hidden;
+    background-color: #050507;
+    color: #F5F5F5;
+    @apply font-sans overflow-x-hidden antialiased selection:bg-purple-900/40 selection:text-purple-200;
   }
 }
 
-/* Custom Scrollbar styled for matte editorial layout */
+/* Technical Grid Background */
+.bg-tech-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.04), transparent 75%);
+}
+
+.tech-panel {
+  background: #0A0A0F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tech-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-card-hover:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 8px 32px -8px rgba(139, 92, 246, 0.18);
+  transform: translateY(-2px);
+}
+
+.text-gradient-purple-cyan {
+  background: linear-gradient(135deg, #F5F5F5 0%, #C4B5FD 50%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111214;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.02);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: rgba(139, 92, 246, 0.5);
 }
 
-/* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Astra Orbital Animations */
+@keyframes spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes astra-pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes astra-core-beacon {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.5), 0 0 50px rgba(6, 182, 212, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(139, 92, 246, 0.8), 0 0 80px rgba(6, 182, 212, 0.6);
+  }
+}
+
+.animate-spin-clockwise {
+  animation: spin-clockwise 38s linear infinite;
+}
+
+.animate-spin-counterclockwise {
+  animation: spin-counterclockwise 38s linear infinite;
+}
+
+.animate-spin-clockwise-fast {
+  animation: spin-clockwise 24s linear infinite;
+}
+
+.animate-spin-counterclockwise-fast {
+  animation: spin-counterclockwise 24s linear infinite;
+}
+
+.animate-astra-pulse {
+  animation: astra-pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-astra-beacon {
+  animation: astra-core-beacon 3s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 3s ease-in-out infinite;
 }

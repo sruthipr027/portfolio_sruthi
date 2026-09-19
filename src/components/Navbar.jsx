@@ -1,129 +1,154 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { MagneticButton } from './parallax';
+import React, { useState, useEffect } from 'react';
+import { Terminal, Command, Menu, X, ArrowUpRight } from 'lucide-react';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  const navItems = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Contact', id: 'contact' },
-  ];
+export default function Navbar({ onOpenCommandPalette }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 40);
+
+      const sections = ['hero', 'systems-build', 'about', 'journey', 'projects', 'featured-ems', 'architecture', 'stack', 'terminal', 'contact'];
+      const current = sections.find(section => {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          return rect.top <= 120 && rect.bottom >= 120;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      // Offset scrolling slightly to account for navbar height
-      const offset = isScrolled ? 80 : 100;
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      setIsOpen(false);
-    }
-  };
+  const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Systems', href: '#systems-build' },
+    { name: 'Journey', href: '#journey' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Architecture', href: '#architecture' },
+    { name: 'Stack', href: '#stack' },
+  ];
 
   return (
-    <>
-      <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
-        <motion.nav
-          layout
-          initial={{ y: -100 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut', layout: { duration: 0.3 } }}
-          className={`pointer-events-auto transition-all duration-300 ${
-            isScrolled
-              ? 'mt-4 px-6 py-1.5 rounded-full border border-zinc-800 bg-[#18191b]/90 backdrop-blur-md shadow-sm w-fit max-w-[90vw]'
-              : 'w-full px-8 py-3 border-b border-zinc-900 bg-[#111214]/90 backdrop-blur-md'
-          }`}
-        >
-          <div className="flex justify-between items-center gap-8 h-10">
-            {/* Logo */}
-            <motion.div
-              layout
-              className="flex-shrink-0 flex items-center cursor-pointer font-mono"
-              onClick={() => scrollToSection('home')}
-            >
-              <MagneticButton radius={25} className="flex items-center">
-                <span className="text-[#EDEDEC] font-light text-lg tracking-wider">
-                  SP
-                </span>
-              </MagneticButton>
-            </motion.div>
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled 
+          ? 'py-3 bg-[#050507]/90 backdrop-blur-md border-b border-white/10 shadow-2xl' 
+          : 'py-5 bg-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          
+          {/* LOGO / CALLSIGN */}
+          <a 
+            href="#hero" 
+            className="flex items-center gap-3 group focus:outline-none focus:ring-1 focus:ring-purple-500 rounded"
+          >
+            <div className="w-9 h-9 rounded bg-[#0A0A0F] border border-purple-500/40 flex items-center justify-center font-mono text-xs font-bold text-purple-400 group-hover:border-purple-400 group-hover:bg-purple-950/30 transition-all">
+              SP
+            </div>
+            <div className="flex flex-col">
+              <span className="font-mono text-sm font-semibold tracking-wider text-neutral-200 group-hover:text-white transition-colors">
+                SRUTHI P R
+              </span>
+              <span className="font-mono text-[10px] text-neutral-500 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                SOFTWARE LEAD
+              </span>
+            </div>
+          </a>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1 font-mono text-xs">
-              {navItems.map((item) => (
-                <MagneticButton
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  radius={20}
-                  className="text-zinc-400 hover:text-[#EDEDEC] px-4 py-2 rounded-lg transition-colors relative group"
+          {/* DESKTOP NAV LINKS */}
+          <nav className="hidden md:flex items-center gap-1 bg-[#0A0A0F]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace('#', '');
+              const isActive = activeSection === sectionId;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`px-3 py-1.5 rounded-full font-mono text-xs transition-all ${
+                    isActive 
+                      ? 'text-white bg-purple-600/30 border border-purple-500/40 font-medium' 
+                      : 'text-neutral-400 hover:text-neutral-200 hover:bg-white/5'
+                  }`}
                 >
-                  {item.label.toLowerCase()}
-                  <span className="absolute bottom-0 left-4 right-4 h-[1.5px] bg-[#3B4B8C] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                </MagneticButton>
-              ))}
-            </div>
+                  {link.name}
+                </a>
+              );
+            })}
+          </nav>
 
-            {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
-              <MagneticButton
-                onClick={() => setIsOpen(!isOpen)}
-                radius={20}
-                className="text-zinc-400 hover:text-[#EDEDEC] transition-colors p-2 rounded-lg"
-              >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
-              </MagneticButton>
-            </div>
+          {/* RIGHT UTILITIES: CMD+K & CONTACT */}
+          <div className="hidden sm:flex items-center gap-3">
+            <button
+              onClick={onOpenCommandPalette}
+              className="flex items-center gap-2 px-3 py-1.5 bg-[#0A0A0F] border border-white/10 hover:border-purple-500/40 rounded-lg text-neutral-400 hover:text-neutral-200 text-xs font-mono transition-all group"
+              title="Open Command Palette (Cmd + K)"
+            >
+              <Command className="w-3.5 h-3.5 text-purple-400 group-hover:scale-110 transition-transform" />
+              <span>CMD + K</span>
+            </button>
+
+            <a
+              href="#contact"
+              className="flex items-center gap-1.5 px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-mono font-medium transition-all shadow-lg shadow-purple-900/30 hover:shadow-purple-700/40"
+            >
+              <span>CONTACT</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {/* Mobile Menu */}
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="md:hidden overflow-hidden mt-4 pt-2 border-t border-zinc-800 bg-transparent"
-              >
-                <div className="flex flex-col space-y-2 pb-4">
-                  {navItems.map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className="w-full text-left text-zinc-400 hover:text-[#EDEDEC] px-4 py-2 rounded-lg text-xs font-mono transition-colors hover:bg-zinc-900/60"
-                    >
-                      {item.label.toLowerCase()}
-                    </button>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.nav>
+          {/* MOBILE MENU TRIGGER */}
+          <div className="flex sm:hidden items-center gap-2">
+            <button
+              onClick={onOpenCommandPalette}
+              className="p-2 bg-[#0A0A0F] border border-white/10 rounded text-neutral-300"
+              aria-label="Command Palette"
+            >
+              <Command className="w-4 h-4 text-purple-400" />
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 bg-[#0A0A0F] border border-white/10 rounded text-neutral-300 focus:outline-none"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 text-purple-400" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+
+        </div>
       </div>
 
-      {/* Spacer */}
-      <div className="h-16" />
-    </>
+      {/* MOBILE DROPDOWN MENU */}
+      {mobileMenuOpen && (
+        <div className="sm:hidden bg-[#0A0A0F] border-b border-white/10 px-4 pt-3 pb-5 space-y-2 font-mono text-xs">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded text-neutral-300 hover:bg-purple-950/40 hover:text-purple-300"
+            >
+              {link.name}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded text-purple-400 font-semibold border border-purple-500/30 text-center bg-purple-950/20"
+          >
+            [ CONTACT ME ]
+          </a>
+        </div>
+      )}
+    </header>
   );
-};
-
-export default Navbar;
+}
