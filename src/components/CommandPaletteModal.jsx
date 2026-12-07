@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Command, ArrowRight, Mail, Github, Linkedin, ExternalLink, Hash, Check } from 'lucide-react';
+import { Search, Command, ArrowRight, Mail, Github, Linkedin, ExternalLink, Hash, Check, Bot } from 'lucide-react';
 
-export default function CommandPaletteModal({ isOpen, onClose, onCopyEmail }) {
+export default function CommandPaletteModal({ isOpen, onClose, onCopyEmail, onOpenChatbot }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -16,6 +16,7 @@ export default function CommandPaletteModal({ isOpen, onClose, onCopyEmail }) {
     { type: 'nav', label: 'Go to System Architecture', href: '#architecture', icon: Hash },
     { type: 'nav', label: 'Go to Engineering Stack', href: '#stack', icon: Hash },
     { type: 'nav', label: 'Go to Contact', href: '#contact', icon: Hash },
+    { type: 'action', label: 'Ask Portfolio AI Chatbot (Experience, Projects, Skills)', action: 'open_chatbot', icon: Bot },
     { type: 'action', label: 'Copy Email (sruthipr27@gmail.com)', action: 'copy_email', icon: Mail },
     { type: 'link', label: 'Open GitHub Profile (@sruthipr027)', href: 'https://github.com/sruthipr027', icon: Github },
     { type: 'link', label: 'Open LinkedIn Profile (Sruthi P R)', href: 'https://www.linkedin.com/in/sruthi-p-r-794a79259/', icon: Linkedin },
@@ -62,6 +63,9 @@ export default function CommandPaletteModal({ isOpen, onClose, onCopyEmail }) {
     } else if (actionItem.type === 'link') {
       window.open(actionItem.href, '_blank', 'noopener,noreferrer');
       onClose();
+    } else if (actionItem.action === 'open_chatbot') {
+      onClose();
+      if (onOpenChatbot) onOpenChatbot();
     } else if (actionItem.action === 'copy_email') {
       onCopyEmail();
       setCopied(true);
